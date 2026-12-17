@@ -1,0 +1,72 @@
+# Proposed High Council configuration. Not an Ollama/llama.cpp config.
+version: '0.1'
+engine:
+  mode: adaptive_stateful_multi_agent
+  domain: loud-crowd
+provider:
+  type: auto_local
+  model: qwen3.5-9b
+  allow_remote: false
+  manage_external_runtime: false
+  share_model_weights: preferred
+  parallelism: discover
+council:
+  logical_sessions_per_run: 1
+  memory: persistent
+  priority: high
+  reserved_capacity: 1
+  borrow_idle_capacity: true
+  max_conflict_attempts: 2
+workers:
+  min_active: 0
+  initial_active: 1
+  max_active: auto
+  history: task_scoped
+  batch_size: adaptive
+scheduler:
+  dependency_graph: true
+  lease_duration: adaptive
+  max_attempts: 3
+  checkpoint: per_committed_item
+  idempotency: required
+context:
+  global: shared
+  organization: scoped
+  group: scoped
+  entity: scoped
+  relationship: scoped
+  private: authorized_actor_only
+  task: isolated
+  versioning: required
+  overflow: split_or_reduce_without_losing_required_facts
+resources:
+  mode: adaptive
+  user_workload_priority: true
+  targets:
+    cpu_fraction: 0.90
+    memory_fraction: 0.90
+    gpu_fraction: 0.90
+    vram_fraction: 0.90
+    disk_capacity_ceiling: 0.90
+  absolute_reserve: auto_conservative
+  allow_swap_as_capacity: false
+  monitoring_interval_seconds: 5
+  stable_scale_up_window_seconds: 30
+  scale_up_step: 1
+  emergency_stop_admission: true
+  optimize: validated_objects_per_second
+  benchmark_on_first_use: true
+  persist_profile: true
+state:
+  durable_store: project_adapter
+  cache: optional
+  canonical_revisioning: true
+  atomic_commit: required
+validation:
+  deterministic: required
+  semantic: domain_policy
+  unresolved_conflict: quarantine
+observability:
+  metrics: true
+  audit: true
+  log_private_context: false

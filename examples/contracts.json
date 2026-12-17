@@ -1,0 +1,36 @@
+{
+  "example_only": true,
+  "task": {
+    "schema_version": "0.1",
+    "run_id": "run-01",
+    "world_id": "world-01",
+    "task_id": "survey-01-employee-2-q1-target-1",
+    "type": "survey_answer",
+    "depends_on": ["relationship-1-2", "survey-01-definition"],
+    "idempotency_key": "world-01/survey-01/attempt-01/2/q1/1",
+    "write_scope": ["survey-01/attempt-01/2/q1/1"],
+    "max_attempts": 3,
+    "lease_fencing_token": 7
+  },
+  "context_envelope": {
+    "rule_version": "0.1",
+    "scenario_version": 3,
+    "actor_id": 2,
+    "viewpoint": "respondent",
+    "organization": {"id": "company-01", "lore": "Management rewards public cooperation."},
+    "respondent": {"id": 2, "private_belief": "Employee 1 took credit for my work."},
+    "target": {"id": 1, "visible_role": "Colleague"},
+    "relationship": {"id": "rel-1-2", "known_events": ["event-101"], "trust_from_respondent": 0.2},
+    "question": {"id": "q1", "text": "How much do you trust this colleague?", "options": ["fully", "rather_yes", "neutral", "rather_no", "not_at_all"]},
+    "survey": {"id": "survey-01", "attempt_id": "attempt-01", "perceived_anonymity": false},
+    "read_versions": {"company-01": 3, "employee-2": 5, "rel-1-2": 4, "event-101": 1},
+    "output_schema_ref": "survey_answer/v1"
+  },
+  "candidate": {
+    "task_id": "survey-01-employee-2-q1-target-1",
+    "option_id": "rather_yes",
+    "evidence_refs": ["event-101", "rel-1-2"],
+    "private_rationale": "Fear of consequences makes a positive answer safer."
+  },
+  "commit_receipt": {"status": "committed", "entity_id": "answer-01", "revision": 1, "idempotency_key": "world-01/survey-01/attempt-01/2/q1/1"}
+}

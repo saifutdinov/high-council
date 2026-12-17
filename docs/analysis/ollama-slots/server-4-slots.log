@@ -1,0 +1,8 @@
+slot launch_slot_: id  0 | task 42 | processing task, is_child = 0
+slot      release: id  0 | task 42 | stop processing: n_tokens = 264, truncated = 0
+slot launch_slot_: id  0 | task 56 | processing task, is_child = 0
+slot launch_slot_: id  1 | task 57 | processing task, is_child = 0
+slot launch_slot_: id  2 | task 59 | processing task, is_child = 0
+slot launch_slot_: id  3 | task 58 | processing task, is_child = 0
+slot      release: id  0 | task 56 | stop processing: n_tokens = 257, truncated = 0
+slot      release: id  1 | task 57 | stop processing: n_tokens = 259, truncated = 0
